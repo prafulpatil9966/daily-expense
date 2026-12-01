@@ -11,16 +11,23 @@ export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
-  const [selectedMonth, setSelectedMonth] = useState("2026-11");
+  const [selectedMonth, setSelectedMonth] = useState("");
   const { transactions, demo, loading, error, refresh } = useTransactions();
 
-  const monthTransactions = transactions.filter((item) => item.date.startsWith(selectedMonth));
+  const availableMonths = [...new Set(transactions.map((item) => item.date.slice(0, 7)))]
+    .filter(Boolean)
+    .sort((a, b) => b.localeCompare(a));
+  const effectiveMonth = selectedMonth && availableMonths.includes(selectedMonth)
+    ? selectedMonth
+    : (availableMonths[0] ?? "2026-11");
+
+  const monthTransactions = transactions.filter((item) => item.date.startsWith(effectiveMonth));
   const expenseTransactions = monthTransactions.filter((item) => item.type === "Expense");
   const totalExpenses = expenseTransactions.reduce((sum, item) => sum + item.amount, 0);
   const budget = 40000;
   const remaining = budget - totalExpenses;
 
-  const [year, month] = selectedMonth.split("-").map(Number);
+  const [year, month] = effectiveMonth.split("-").map(Number);
   const previousDate = new Date(year, month - 2, 1);
   const previousMonth = `${previousDate.getFullYear()}-${String(previousDate.getMonth() + 1).padStart(2, "0")}`;
   const previousExpenses = transactions
@@ -40,9 +47,9 @@ export default function Home() {
   return (
     <>
       <div className="page-header">
-        <div><p className="eyebrow">Wednesday, 25 November</p><h1>Welcome back, Praful</h1></div>
+        <div><p className="eyebrow">{monthLabel}</p><h1>Welcome back, Praful</h1></div>
         <div className="header-actions">
-          <label className="month-select"><span>{monthLabel}</span><ChevronDown size={16} /><select aria-label="Select month" value={selectedMonth} onChange={(event) => setSelectedMonth(event.target.value)}><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option></select></label>
+          <label className="month-select"><span>{monthLabel}</span><ChevronDown size={16} /><select aria-label="Select month" value={effectiveMonth} onChange={(event) => setSelectedMonth(event.target.value)}>{availableMonths.map((monthValue) => { const [monthYear, monthNumber] = monthValue.split("-").map(Number); const label = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(new Date(monthYear, monthNumber - 1, 1)); return <option key={monthValue} value={monthValue}>{label}</option>; })}</select></label>
           {/* <button className="button primary" onClick={() => setModalOpen(true)}><Plus size={17} />Quick add</button> */}
         </div>
       </div>
