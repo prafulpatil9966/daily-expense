@@ -121,7 +121,7 @@ button, select { cursor: pointer; }
 .demo-banner span { border-radius: 4px; background: #ede6bd; color: #6b642f; padding: 3px 7px; font-weight: 800; text-transform: uppercase; font-size: 9px; }
 .demo-banner p { margin: 0; }
 
-.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
 .summary-card { min-height: 138px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 17px 18px; }
 .summary-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .summary-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 7px; font-size: 13px; font-weight: 800; }.summary-icon.indigo { background: #eef0ff; color: #6366f1; }.summary-icon.green { background: #edf8f1; color: #16a34a; }.summary-icon.amber { background: #fff7e8; color: #d97706; }

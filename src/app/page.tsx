@@ -36,6 +36,9 @@ export default function Home() {
   const expenseChange = previousExpenses > 0
     ? ((totalExpenses - previousExpenses) / previousExpenses) * 100
     : 0;
+  const previousRemainingBudget = budget - previousExpenses;
+  const previousMonthLabel = new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric" })
+    .format(previousDate);
   const monthLabel = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" })
     .format(new Date(year, month - 1, 1));
 
@@ -61,6 +64,7 @@ export default function Home() {
       <section className="summary-grid">
         <article className="summary-card"><div className="summary-top"><span>Total expenses</span><div className="summary-icon indigo"><Wallet size={18} /></div></div><strong>{formatINR(totalExpenses)}</strong><p className={expenseChange <= 0 ? "metric-note positive" : "metric-note danger"}>{expenseChange <= 0 ? <ArrowDownRight size={14} /> : <ArrowUpRight size={14} />} {Math.abs(expenseChange).toFixed(1)}% <span>vs last month</span></p></article>
         <article className="summary-card"><div className="summary-top"><span>Remaining budget</span><div className="summary-icon amber">₹</div></div><strong>{formatINR(remaining)}</strong><div className="progress-row"><div className="progress-track"><div style={{ width: `${Math.min((totalExpenses / budget) * 100, 100)}%` }} /></div><span>{Math.round((totalExpenses / budget) * 100)}%</span></div></article>
+        <article className="summary-card"><div className="summary-top"><span>Previous month remaining</span><div className="summary-icon green">₹</div></div><strong>{formatINR(previousRemainingBudget)}</strong><p className="metric-note"><span>{previousMonthLabel} · {formatINR(previousExpenses)} spent</span></p></article>
       </section>
 
       <section className="panel transactions-panel">
